@@ -4,6 +4,8 @@ That big Netflix button on the NVIDIA Shield remote? Make it open something you 
 
 Shield Button is a small, open-source Android TV remote button mapper for the NVIDIA Shield. Reprogram the Netflix button to launch an installed app such as TiviMate, YouTube or Plex, or switch back to its original behavior whenever you want.
 
+Was this AI-assisted UI designed to win beauty contests? No. Does it do exactly what you need and nothing else? Yes.
+
 **Tested:** NVIDIA Shield TV Pro (2019), Shield remote with a Netflix button, Android 11. Other Shield models, remotes, and Android versions may work, but haven't been tested. No root is required.
 
 ![Shield Button settings showing TiviMate selected](docs/screenshots/settings.png)
