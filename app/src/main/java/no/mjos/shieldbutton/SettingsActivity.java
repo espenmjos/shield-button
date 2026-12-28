@@ -65,6 +65,9 @@ public final class SettingsActivity extends Activity {
         Button choose = button("Choose an app", this::showApps);
         button("Open accessibility settings", () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         content.addView(text("Enable Shield Button in accessibility settings. Then press the Netflix button to open your chosen app.", 16));
+        boolean keep = prefs.getBoolean(SourceKeeper.ENABLED, false);
+        button("Keep the soundbar on the Shield: " + (keep ? "On" : "Off"), () -> { prefs.edit().putBoolean(SourceKeeper.ENABLED, !keep).apply(); showSettings(); });
+        content.addView(text(keep && !SourceKeeper.allowed(this) ? "This needs two permissions that are given with adb. See the README." : "For a TV that switches the soundbar to its own sound when it starts.", 16));
         choose.requestFocus();
     }
     private void addApps(Map<String, ResolveInfo> apps, String category) {

@@ -12,6 +12,7 @@ public final class ButtonService extends AccessibilityService {
     static final String TARGET = "target_package";
     static final String DEFAULT_TARGET = "";
     private boolean consumeRelease;
+    private SourceKeeper keeper;
 
     static Intent launchIntent(PackageManager pm, String target) {
         if (target == null || target.isEmpty()) return null;
@@ -20,7 +21,13 @@ public final class ButtonService extends AccessibilityService {
     }
     @Override public void onAccessibilityEvent(AccessibilityEvent event) { }
     @Override public void onInterrupt() { }
-    @Override protected void onServiceConnected() { Log.i("ShieldButton", "Service connected"); }
+    @Override protected void onServiceConnected() {
+        Log.i("ShieldButton", "Service connected");
+        if (keeper != null) keeper.stop();
+        keeper = new SourceKeeper(this);
+        keeper.start();
+    }
+    @Override public void onDestroy() { if (keeper != null) keeper.stop(); super.onDestroy(); }
     @Override protected boolean onKeyEvent(KeyEvent event) {
         if (event.getKeyCode() != KeyEvent.KEYCODE_BUTTON_12) return false;
         if (event.getAction() == KeyEvent.ACTION_UP) {
