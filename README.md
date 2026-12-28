@@ -22,6 +22,18 @@ Was this AI-assisted UI designed to win beauty contests? No. Does it do exactly 
 
 Want the original button back? Choose **Use original Netflix button** in the app picker, or disable the service in Android accessibility settings. If your selected app is removed, the button falls through to its original behavior.
 
+## Keep the soundbar on the Shield
+
+With the Shield connected through a soundbar, some TVs take the soundbar over to their own sound (D.IN or ARC) while they start, about ten seconds after the Shield has woken everything up. **Keep the soundbar on the Shield** watches the first minute after waking. If the Shield has lost its place for a few seconds, the app turns HDMI-CEC off and on once, which makes the Shield announce itself again. It does this twice at most, and nothing at all when everything is fine. Tested with a Samsung TV and a Samsung soundbar.
+
+It is off by default and needs two permissions that Android only gives with ADB: one to change the CEC setting, and one to read the system log, where the Shield says whether it is the chosen source. Install the app again afterwards, because the second one only applies after a restart of the app:
+
+```
+adb shell pm grant no.mjos.shieldbutton android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant no.mjos.shieldbutton android.permission.READ_LOGS
+adb install -r shield-button.apk
+```
+
 ## Why accessibility?
 
 Android needs to hand the remote button press to the app before it can open your chosen app. Shield Button uses an accessibility service to receive key events. It acts on `BUTTON_12`, the Netflix button on the tested remote, and passes other keys through. Android shows a broad accessibility permission warning; check the [source](app/src/main/java/no/mjos/shieldbutton/ButtonService.java) if you'd like to see exactly what it does. The app requests no internet permission and doesn't collect or send data.
