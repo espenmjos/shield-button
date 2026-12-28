@@ -10,14 +10,14 @@ ADB lets a computer install the APK over your local network. You only need it fo
    ```sh
    adb connect 192.168.1.100:5555
    adb devices
-   adb install ShieldButton-1.0.0.apk
+   adb install ShieldButton-1.1.0.apk
    ```
 
    Approve the debugging authorization prompt on the Shield if it appears. `adb devices` should show it as `device`, not `unauthorized` or `offline`.
 5. Open **Shield Button** on the TV, choose an app, and enable the **Shield Button** accessibility service using the button in its settings. Press the physical Netflix button to test it.
 6. If you don't need ADB afterwards, disconnect with `adb disconnect` and turn off network debugging on the Shield.
 
-If you have multiple Android devices connected, specify the Shield with `adb -s 192.168.1.100:5555 install ShieldButton-1.0.0.apk`. Never expose ADB to the public internet; approve only computers you trust.
+If you have multiple Android devices connected, specify the Shield with `adb -s 192.168.1.100:5555 install ShieldButton-1.1.0.apk`. Never expose ADB to the public internet; approve only computers you trust.
 
 ## Ask an AI agent for help
 

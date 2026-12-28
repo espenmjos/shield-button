@@ -13,7 +13,7 @@ Was this AI-assisted UI designed to win beauty contests? No. Does it do exactly 
 
 ## Install and set up
 
-1. Download **ShieldButton-1.0.0.apk** from [Releases](https://github.com/espenmjos/shield-button/releases/latest).
+1. Download **ShieldButton-1.1.0.apk** from [Releases](https://github.com/espenmjos/shield-button/releases/latest).
 2. Install it on the Shield. You can transfer it to the Shield and open it with a file manager, or install it from a computer with [ADB](docs/adb.md). Android may ask you to allow installation from your chosen source.
 3. Open **Shield Button** from your Shield's apps screen.
 4. Choose **Choose an app** and select the app you want.
@@ -31,7 +31,7 @@ It is off by default and needs two permissions that Android only gives with ADB:
 ```
 adb shell pm grant no.mjos.shieldbutton android.permission.WRITE_SECURE_SETTINGS
 adb shell pm grant no.mjos.shieldbutton android.permission.READ_LOGS
-adb install -r shield-button.apk
+adb install -r ShieldButton-1.1.0.apk
 ```
 
 ## Why accessibility?
